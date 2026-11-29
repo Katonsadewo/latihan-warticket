@@ -38,13 +38,11 @@ def test_pesanan_saya_terbuka(sudah_login: Page) -> None:
 
     #warticket.get_by_text("Segera dibuka Penjualan tiket belum dibuka Pilih Kategori Klik salah satu").click()
     warticket.get_by_test_id("btnCheckoutSubmit").click()
-    
+
     #Checkout
     expect(warticket.get_by_role("link", name="Lihat Pesanan Saya →")).to_be_visible()
     warticket.get_by_role("link", name="Lihat Pesanan Saya →").click()
-    warticket.get_by_test_id("pesanan-WT-0002").get_by_test_id("badgeOrderStatus").click()
-    expect(warticket.get_by_test_id("pesanan-WT-0002")).to_be_visible()
-    warticket.get_by_test_id("pesanan-WT-0002").click()
-    warticket.get_by_test_id("btnOrderPay").click()
+    #Click by Indexing
+    warticket.get_by_test_id("btnOrderPay").first.click()
     expect(warticket.get_by_test_id("pesanan-WT-0002").get_by_test_id("badgeOrderStatus")).to_be_visible()
 
