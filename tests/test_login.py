@@ -6,7 +6,7 @@ from pytest_playwright.pytest_playwright import page
 
 from conftest import warticket
 
-def test_example(warticket: Page) -> None:
+def test_login(warticket: Page) -> None:
     #Validate button login
     expect(warticket.get_by_test_id("btnHeaderLogin")).to_be_visible()
     #Click button login
@@ -23,4 +23,4 @@ def test_example(warticket: Page) -> None:
     warticket.get_by_test_id("inputLoginPassword").fill("Budi12345")
     #Click button submit
     warticket.get_by_test_id("btnLoginSubmit").click()
-    expect(page.get_by_test_id("btnHeaderProfile")).to_be_visible()
+    expect(warticket.get_by_test_id("btnHeaderProfile")).to_be_visible()
