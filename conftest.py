@@ -1,8 +1,11 @@
+import os
+
 import pytest
+from dotenv import load_dotenv
 from playwright.sync_api import Page
 
 WARTICKET = "https://padepokanqa.com/warticket"
-RUANG = "psbsxq3dmgm7"  # ruang pribadimu (mode Bersih/Regresi diatur di Automation Testing)
+RUANG = os.getenv("WARTICKET_RUANG", "")  # ruang pribadimu (mode Bersih/Regresi diatur di Automation Testing)
 
 
 @pytest.fixture
