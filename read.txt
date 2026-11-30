@@ -1,0 +1,5 @@
+to run the pytest you can run by command : 
+pytest tests/test_login.py                    # tanpa membuka browser (lebih cepat)
+pytest tests/test_login.py --headed --slowmo 500   # browser terlihat, gerakan diperlambat 0,5 detik
+pytest tests/test_login.py -v                 # tampilkan nama setiap test
+pytest tests/test_login.py::test_klik_masuk   # jalankan satu test saja
